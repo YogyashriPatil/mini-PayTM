@@ -67,7 +67,7 @@ userRouter.post("/signin", async (req,res) => {
             message : "User does not exist in our db"
         })
     }
-    const passwordMatch = bcrypt.compare(password, express.response.password);
+    const passwordMatch = bcrypt.compare(password, user.password);
     
     if(passwordMatch) {
         const token = jwt.sign({
